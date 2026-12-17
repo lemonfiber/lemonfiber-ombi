@@ -2,8 +2,8 @@
 # Ombi.Api.External, rebuilt from the commit and toolchain the release was built with.
 # The build fails unless the unpatched rebuild is byte for byte the assembly in the
 # release, and unless the bytes it overwrites in Ombi's single-file bundle are that
-# assembly. NOTICE.md tells what is changed, beside Ombi's licence in the image. Ombi
-# starts as uid and gid 1000 unless it is run as another user.
+# assembly. NOTICE.md tells what is changed, beside Ombi's licence in the image. Run as
+# root, the image starts linuxserver.io's init; run as any other user, Ombi itself.
 
 FROM lscr.io/linuxserver/ombi:v4.53.10-ls281@sha256:b779b2a5593bc3a79f51aa5a25bcb7b88cc321cf3d6189167b6e47a915ae1ddc AS upstream
 
@@ -37,7 +37,4 @@ RUN case "$TARGETARCH" in amd64) at=128914624 ;; arm64) at=139096064 ;; *) exit 
 FROM lscr.io/linuxserver/ombi:v4.53.10-ls281@sha256:b779b2a5593bc3a79f51aa5a25bcb7b88cc321cf3d6189167b6e47a915ae1ddc
 COPY --from=assembly /Ombi /app/ombi/Ombi
 COPY NOTICE.md LICENSE /app/ombi/
-ENV TMPDIR=/tmp
-WORKDIR /app/ombi
-USER 1000:1000
-ENTRYPOINT ["/app/ombi/Ombi", "--storage", "/config", "--host", "http://*:3579"]
+ENTRYPOINT ["/bin/sh", "-c", "if [ \"$(id -u)\" -eq 0 ]; then exec /init; fi; cd /app/ombi && export TMPDIR=/tmp && exec ./Ombi --storage /config --host 'http://*:3579'"]

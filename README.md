@@ -5,9 +5,8 @@ stack standing in for Seerr: Ombi, reaching The Movie Database over https. Ombi 
 The Movie Database at `http://api.themoviedb.org/3/`, so the key it sends there travels
 readable, and a stack's egress refuses a plain http request, since it tunnels and reads
 nothing it carries. Here Ombi asks `https://api.themoviedb.org/3/` instead, through the egress
-like any other lookup outside the machine, and nothing else of Ombi changes. The image starts
-Ombi itself, as uid and gid 1000 unless it is run as another user, rather than through
-linuxserver.io's init as root.
+like any other lookup outside the machine, and nothing else of Ombi changes. Run as root, the
+image starts linuxserver.io's init; run as any other user, it starts Ombi itself as that user.
 
 This repository builds `ghcr.io/lemonfiber/ombi`. You do not run it yourself:
 [`lemonfiber-plugins/ombi`](https://github.com/lemonfiber-plugins/ombi) runs it as the upstream
