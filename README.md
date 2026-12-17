@@ -6,7 +6,8 @@ The Movie Database at `http://api.themoviedb.org/3/`, so the key it sends there 
 readable, and a stack's egress refuses a plain http request, since it tunnels and reads
 nothing it carries. Here Ombi asks `https://api.themoviedb.org/3/` instead, through the egress
 like any other lookup outside the machine, and nothing else of Ombi changes. Run as root, the
-image starts linuxserver.io's init; run as any other user, it starts Ombi itself as that user.
+image starts linuxserver.io's init; run as any other user, it starts Ombi itself as that user,
+on Ombi's own default port, 5000.
 
 This repository builds `ghcr.io/lemonfiber/ombi`. You do not run it yourself:
 [`lemonfiber-plugins/ombi`](https://github.com/lemonfiber-plugins/ombi) runs it as the upstream
