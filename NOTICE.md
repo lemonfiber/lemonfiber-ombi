@@ -12,8 +12,7 @@ release, and written over the same assembly inside Ombi's single-file executable
 it.
 
 The image starts Ombi itself, as uid and gid 1000 unless it is run as another user, rather than
-through linuxserver.io's init as root, and lets whichever user runs it rewrite
-`/app/ombi/ClientApp/dist/browser/index.html`, as Ombi does as it starts.
+through linuxserver.io's init as root.
 
 Changed on 2026-12-17. Ombi, and this modified version of it, is licensed under the GNU
 General Public License, version 2 only: see `LICENSE` beside this file. Ombi's source is at
