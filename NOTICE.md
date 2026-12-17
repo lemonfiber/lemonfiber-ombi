@@ -11,6 +11,10 @@ release, and written over the same assembly inside Ombi's single-file executable
 `/app/ombi/Ombi`. Nothing else of Ombi differs: this notice and its licence are added beside
 it.
 
+The image starts Ombi itself, as uid and gid 1000 unless it is run as another user, rather than
+through linuxserver.io's init as root, and lets whichever user runs it rewrite
+`/app/ombi/ClientApp/dist/browser/index.html`, as Ombi does as it starts.
+
 Changed on 2026-12-17. Ombi, and this modified version of it, is licensed under the GNU
 General Public License, version 2 only: see `LICENSE` beside this file. Ombi's source is at
 <https://github.com/Ombi-app/Ombi>, and the Dockerfile and the patch this image is built from
