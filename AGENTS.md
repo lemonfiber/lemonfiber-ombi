@@ -32,9 +32,9 @@ The image of the request service standing in for Seerr: `ghcr.io/lemonfiber/ombi
   image are under Ombi's licence. `NOTICE.md` names the file the patch changes, the assembly
   it rebuilds and the date, and goes into the image beside Ombi with `LICENSE`: change it
   with the patch.
-- **Ombi starts as whoever runs it.** Run as root, the image starts linuxserver.io's init,
-  which drops to `PUID` and `PGID`; run as any other user, it starts `/app/ombi/Ombi` itself
-  on Ombi's default port, 5000, since that init cannot drop to its own user from there.
+- **Ombi starts itself, never as root.** The image runs `/app/ombi/Ombi` as uid and gid 1000
+  unless it is run as another user, on Ombi's default port, 5000; linuxserver.io's init, which
+  runs as root, is never started.
 - **Every base image is pinned by tag and digest** (ADR-0025). The last `FROM` is Ombi's,
   and its tag is the `built_on.release` `lemonfiber-plugins/ombi`'s manifest declares.
 - **The manifest is `lemonfiber-plugins/ombi`'s.** Its posture, its recordings and its adapter
