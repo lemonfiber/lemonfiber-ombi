@@ -11,9 +11,8 @@ release, and written over the same assembly inside Ombi's single-file executable
 `/app/ombi/Ombi`. Nothing else of Ombi differs: this notice and its licence are added beside
 it.
 
-Run as root, the image starts linuxserver.io's init, as Ombi's image does. Run as any other
-user, it starts Ombi itself as that user, on Ombi's own default port, 5000, since that init
-cannot drop to its own user from there.
+The image starts Ombi itself, as uid and gid 1000 unless it is run as another user, on Ombi's
+own default port, 5000, rather than through linuxserver.io's init, which runs as root.
 
 Changed on 2026-12-17. Ombi, and this modified version of it, is licensed under the GNU
 General Public License, version 2 only: see `LICENSE` beside this file. Ombi's source is at

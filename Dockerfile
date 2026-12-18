@@ -37,4 +37,7 @@ RUN case "$TARGETARCH" in amd64) at=128914624 ;; arm64) at=139096064 ;; *) exit 
 FROM lscr.io/linuxserver/ombi:v4.53.10-ls281@sha256:b779b2a5593bc3a79f51aa5a25bcb7b88cc321cf3d6189167b6e47a915ae1ddc
 COPY --from=assembly /Ombi /app/ombi/Ombi
 COPY NOTICE.md LICENSE /app/ombi/
-ENTRYPOINT ["/bin/sh", "-c", "if [ \"$(id -u)\" -eq 0 ]; then exec /init; fi; cd /app/ombi && export TMPDIR=/tmp && exec ./Ombi --storage /config"]
+ENV TMPDIR=/tmp
+WORKDIR /app/ombi
+USER 1000:1000
+ENTRYPOINT ["/app/ombi/Ombi", "--storage", "/config"]
