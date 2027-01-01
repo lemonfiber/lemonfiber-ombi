@@ -7,7 +7,7 @@
 
 FROM lscr.io/linuxserver/ombi:v4.53.10-ls281@sha256:b779b2a5593bc3a79f51aa5a25bcb7b88cc321cf3d6189167b6e47a915ae1ddc AS upstream
 
-FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:8.0.421@sha256:fc69dc5e0c9789adaac5c8efce71ead4d016a51318667c4f26ce93574b1b9403 AS assembly
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0.405@sha256:20ea3ff66cb468380b277c332b64cf816a385e44179a11f43fbd9385de4b0f60 AS assembly
 ARG OMBI_COMMIT=f1bdb60fa2444b1b78f40f8be625aff7aa246ff4
 ARG RELEASED=820d6fd2f9a11ea5f2119108254add3c188491bba76afb21a519ed1d739f4fdc
 ENV DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 HOME=/home/runner NUGET_PACKAGES=/home/runner/.nuget/packages
